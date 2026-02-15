@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  yahoo-finance-api:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - Yahoo_Fin_user=${Yahoo_Fin_user}
+      - Yahoo_fin_secret=${Yahoo_fin_secret}
+      - SECRET_KEY=${SECRET_KEY}
+    env_file:
+      - .env  # Load from .env file
+    restart: unless-stopped

@@ -3,11 +3,16 @@ certifi==2026.1.4
 cffi==2.0.0
 charset-normalizer==3.4.4
 curl_cffi==0.13.0
+flask>=3.0
+flask-swagger-ui
 frozendict==2.4.7
+gunicorn
 idna==3.11
 markdown-it-py==4.0.0
 mdurl==0.1.2
 multitasking==0.0.12
+PyJWT
+python-dotenv
 numpy==2.4.2
 pandas==3.0.0
 peewee==3.19.0

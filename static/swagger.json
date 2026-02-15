@@ -1,0 +1,334 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Yahoo Finance API",
+    "version": "1.0.0",
+    "description": "REST API for Yahoo Finance data"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/login": {
+      "post": {
+        "summary": "Login to get bearer token",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {"type": "string"},
+                  "password": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"description": "Invalid credentials"}
+        }
+      }
+    },
+    "/price/{symbol}": {
+      "get": {
+        "summary": "Get quick price data",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "Stock ticker symbol"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Price data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "symbol": {"type": "string"},
+                    "name": {"type": "string"},
+                    "price": {"type": "number"},
+                    "change": {"type": "number"},
+                    "changePct": {"type": "number"},
+                    "volume": {"type": "number"},
+                    "currency": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/quote/{symbol}": {
+      "get": {
+        "summary": "Get detailed quote",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "Quote data"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/compare": {
+      "get": {
+        "summary": "Compare multiple tickers",
+        "parameters": [
+          {
+            "name": "tickers",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "Comma-separated list of symbols"
+          }
+        ],
+        "responses": {
+          "200": {"description": "Comparison data"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/credit/{symbol}": {
+      "get": {
+        "summary": "Credit analysis",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "Credit metrics"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/macro": {
+      "get": {
+        "summary": "Macro dashboard",
+        "parameters": [
+          {
+            "name": "tickers",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "Comma-separated list of symbols"
+          }
+        ],
+        "responses": {
+          "200": {"description": "Macro data"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/fx/{base}": {
+      "get": {
+        "summary": "FX rates",
+        "parameters": [
+          {
+            "name": "base",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "Base currency"
+          }
+        ],
+        "responses": {
+          "200": {"description": "FX rates"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/fx": {
+      "get": {
+        "summary": "FX rates (USD base)",
+        "responses": {
+          "200": {"description": "FX rates"}
+        }
+      }
+    },
+    "/flows/{symbol}": {
+      "get": {
+        "summary": "ETF flows and holdings",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "ETF data"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/history/{symbol}": {
+      "get": {
+        "summary": "Price history",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "schema": {"type": "string", "default": "1mo"},
+            "description": "Period (1d,5d,1mo,3mo,6mo,1y,2y,5y,10y,ytd,max)"
+          }
+        ],
+        "responses": {
+          "200": {"description": "History data"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/fundamentals/{symbol}": {
+      "get": {
+        "summary": "Financial statements",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "Financial data"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/news/{symbol}": {
+      "get": {
+        "summary": "Recent news",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "News articles"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/search/{query}": {
+      "get": {
+        "summary": "Search tickers",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "Search results"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/options/{symbol}": {
+      "get": {
+        "summary": "Options chain",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "Options data"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/dividends/{symbol}": {
+      "get": {
+        "summary": "Dividend information",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "Dividend data"},
+          "400": {"description": "Error"}
+        }
+      }
+    },
+    "/ratings/{symbol}": {
+      "get": {
+        "summary": "Analyst ratings",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "Ratings data"},
+          "400": {"description": "Error"}
+        }
+      }
+    }
+  }
+}
